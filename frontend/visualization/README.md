@@ -14,7 +14,10 @@
 | Service Worker | `frontend/visualization/sw.js` | 缓存页面壳与 selected.json，支持离线打开 |
 | 图标 | `frontend/visualization/icon-192.png`、`icon-512.png` | 主屏幕图标 |
 | 公网二维码 | `frontend/visualization/qr_visualization.png` | 扫码打开 GitHub Pages 页面 |
-| 数据 | `data/raw/selected.json` | 320 条现有作品记录 |
+| 中国文学页 | `frontend/visualization/chinese.html` | 300 部中国文学作品书目检索 |
+| 中国文学二维码 | `frontend/visualization/qr_chinese.png` | 直接打开中国文学检索页 |
+| 数据 | `data/raw/selected.json` | 320 条世界文学记录 |
+| 中国文学数据 | `data/raw/chinese_works.json` | 300 条中国文学书目元数据（不含全文） |
 | 封面 | `data/raw/covers/` | 320 张 JPEG 封面 |
 
 页面中的相对路径为：
@@ -78,11 +81,24 @@ python -m http.server 8080 --bind 0.0.0.0
 已部署到 GitHub Pages：
 
 - 页面地址：<https://queen-ling.github.io/ll-love/frontend/visualization/>
+- 中国文学检索：<https://queen-ling.github.io/ll-love/frontend/visualization/chinese.html>
 - 根地址（自动跳转）：<https://queen-ling.github.io/ll-love/>
-- 二维码图片：`qr_visualization.png`
+- 二维码图片：`qr_visualization.png`（世界文学）、`qr_chinese.png`（中国文学）
 - 部署仓库：<https://github.com/queen-ling/ll-love>
 
 手机扫描 `qr_visualization.png` 会直接打开公网页面；页面支持 PWA，可继续“添加到主屏幕”。如果个别网络无法访问 `github.io`，请改用同 Wi-Fi 下的局域网地址，或把整个 `wenlan/` 目录部署到可访问的 HTTPS 服务器后重新生成二维码。
+
+## 中国文学检索页
+
+`chinese.html` 是新增的第二页，独立读取 `data/raw/chinese_works.json`：
+
+- 300 部中国文学作品，覆盖余华（30）、鲁迅（61）、史铁生（20）、路遥（3）等 22 位作家；
+- 支持按书名/作者搜索、按作者/类型/版本年份筛选；
+- 卡片使用页面生成的文字封面，不使用受版权保护的书封图片；
+- 仅展示书目元数据（书名、作者、类型、版本年份、出版社、ISBN、来源），**不包含任何作品全文**。
+
+书目元数据来自公开数据集 [`Chinese-BookTitleLibrary`](https://github.com/stellarissss/Chinese-BookTitleLibrary)（Apache-2.0），
+采集脚本为 `crawler/fetch_chinese_metadata.py`。如需要阅读全文，应通过正版渠道获取授权。
 
 ## 数据字段与图表口径
 
