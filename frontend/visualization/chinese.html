@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="文澜中国文学书目检索：余华、鲁迅、史铁生、路遥等 300 部中国文学作品"
+    />
+    <meta name="theme-color" content="#102f27" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="文澜·中国文学" />
+    <title>文澜 · 中国文学书目检索</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./chinese.css" />
+  </head>
+  <body class="chinese-page">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="返回文澜首页">
+        <span class="brand-mark">文</span>
+        <span class="brand-text">
+          <strong>文澜</strong>
+          <small>LITERARY DATA ATLAS</small>
+        </span>
+      </a>
+      <nav class="topbar-nav" aria-label="数据集切换">
+        <a href="./">世界文学</a>
+        <a href="./chinese.html" class="active">中国文学</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="status-pill"><span class="status-dot"></span><span id="topWorkCount">读取中</span></span>
+        <span class="topbar-credit">202512130320 · 梁嘉玲</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero chinese-hero" aria-labelledby="pageTitle">
+        <div class="hero-copy">
+          <p class="eyebrow light">CHINESE LITERATURE · BOOK CATALOG</p>
+          <h1 id="pageTitle">从鲁迅到余华，<br /><em>300 部中国文学，一键检索。</em></h1>
+          <p class="hero-lead">
+            基于公开书目数据整理 300 部中国文学作品，覆盖余华、鲁迅、史铁生、路遥、莫言、老舍、张爱玲、
+            刘慈欣等 22 位作家。只提供书目元数据，<strong>不包含全文</strong>。
+          </p>
+          <div class="hero-tags">
+            <span>书目元数据</span>
+            <span>不含全文</span>
+            <span>标题 / 作者检索</span>
+          </div>
+        </div>
+        <div class="hero-stats" aria-label="中国文学数据概览">
+          <article class="stat-card">
+            <span class="stat-icon">册</span>
+            <div>
+              <p class="stat-label">作品总数</p>
+              <p class="stat-value" id="totalWorks">—</p>
+              <p class="stat-note">去重后的书目条目</p>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon">人</span>
+            <div>
+              <p class="stat-label">作者数量</p>
+              <p class="stat-value" id="totalAuthors">—</p>
+              <p class="stat-note">按作者名去重</p>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon">类</span>
+            <div>
+              <p class="stat-label">作品类型</p>
+              <p class="stat-value" id="totalTypes">—</p>
+              <p class="stat-note">小说、散文、杂文等</p>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon">年</span>
+            <div>
+              <p class="stat-label">版本年份</p>
+              <p class="stat-value" id="yearRange">—</p>
+              <p class="stat-note">公开书目中的版本出版年</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="filter-panel chinese-filter" aria-label="搜索与筛选">
+        <div class="filter-head">
+          <div>
+            <p class="eyebrow">SEARCH & FILTER</p>
+            <h2>搜索中国文学</h2>
+          </div>
+          <button class="btn-reset" id="resetFilters" type="button">重置全部</button>
+        </div>
+        <div class="filter-grid">
+          <label class="field search-field">
+            <span>书名 / 作者</span>
+            <span class="search-wrap">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="输入书名或作者，例如：活着、余华、鲁迅"
+                autocomplete="off"
+              />
+            </span>
+          </label>
+          <label class="field">
+            <span>作者</span>
+            <select id="authorFilter">
+              <option value="">全部作者</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>作品类型</span>
+            <select id="categoryFilter">
+              <option value="">全部类型</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>版本年份</span>
+            <select id="yearFilter">
+              <option value="">全部年份</option>
+            </select>
+          </label>
+        </div>
+        <div class="quick-authors" aria-label="快捷作者">
+          <span>快速查看</span>
+          <button type="button" data-author="余华">余华</button>
+          <button type="button" data-author="鲁迅">鲁迅</button>
+          <button type="button" data-author="史铁生">史铁生</button>
+          <button type="button" data-author="路遥">路遥</button>
+        </div>
+        <p class="filter-hint">
+          共 300 条书目元数据。年份为公开书目记录中的版本出版年，不等于作品首次发表年；
+          本页不包含小说、散文全文，只用于检索与书目展示。
+        </p>
+      </section>
+
+      <div id="loading" class="loading-panel" role="status">
+        <span class="spinner" aria-hidden="true"></span>
+        <p>正在读取 300 条中国文学书目…</p>
+      </div>
+
+      <div id="errorPanel" class="error-panel" hidden>
+        <div>
+          <h3>数据加载失败</h3>
+          <p id="errorMessage"></p>
+          <p class="error-tip">
+            不要直接双击 HTML；请在 <code>wenlan/</code> 目录执行
+            <code>python -m http.server 8080</code>，再访问
+            <code>http://127.0.0.1:8080/frontend/visualization/chinese.html</code>。
+          </p>
+        </div>
+        <button id="retryLoad" class="btn-primary" type="button">重新加载</button>
+      </div>
+
+      <section class="catalog-section" id="catalog" aria-labelledby="catalogTitle">
+        <div class="section-heading catalog-heading">
+          <div>
+            <p class="eyebrow">CHINESE WORKS</p>
+            <h2 id="catalogTitle">中国文学书目</h2>
+          </div>
+          <p id="resultSummary" aria-live="polite">共 0 部作品</p>
+        </div>
+        <div id="cardsGrid" class="cards-grid chinese-grid"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <span class="empty-mark">∅</span>
+          <h3>没有找到符合条件的作品</h3>
+          <p>试试“余华”“鲁迅”“活着”“平凡的世界”，或点击“重置全部”。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>文澜 WenLan</strong>
+        <span>中国文学书目检索</span>
+      </div>
+      <p>
+        书目元数据来自公开数据集 <code>Chinese-BookTitleLibrary</code>（Apache-2.0），
+        仅用于课程学习与检索展示；不包含作品全文，封面为页面生成的文字封面。
+      </p>
+    </footer>
+
+    <div id="detailModal" class="modal" hidden>
+      <div class="modal-backdrop" data-close="true"></div>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="modalClose" type="button" aria-label="关闭详情">×</button>
+        <div class="modal-scroll">
+          <div class="modal-grid">
+            <div class="modal-cover-wrap">
+              <div class="modal-cover book-cover" id="modalCover">
+                <span class="book-kicker" id="modalCoverKicker">中国文学</span>
+                <strong class="book-title" id="modalCoverTitle">—</strong>
+                <span class="book-author" id="modalCoverAuthor">—</span>
+              </div>
+              <span class="modal-type" id="modalType">—</span>
+            </div>
+            <div class="modal-content">
+              <p class="modal-id" id="modalId">CHINESE WORK —</p>
+              <h2 id="modalTitle">—</h2>
+              <p class="modal-author" id="modalAuthor">—</p>
+              <p class="modal-life" id="modalIntro">—</p>
+
+              <dl class="modal-facts">
+                <div><dt>版本年份</dt><dd id="modalYear">—</dd></div>
+                <div><dt>作品类型</dt><dd id="modalCategory">—</dd></div>
+                <div><dt>出版社</dt><dd id="modalPublisher">—</dd></div>
+              </dl>
+
+              <section class="modal-section">
+                <h3>书目信息</h3>
+                <p class="modal-intro" id="modalDescription">—</p>
+              </section>
+
+              <section class="modal-section">
+                <h3>ISBN</h3>
+                <p id="modalIsbn" class="modal-rights">—</p>
+              </section>
+
+              <section class="modal-section">
+                <h3>数据来源</h3>
+                <p class="modal-rights" id="modalSourceInfo">—</p>
+                <a id="modalSource" class="modal-source" href="#" target="_blank" rel="noopener noreferrer">
+                  查看公开数据集 ↗
+                </a>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./chinese.js"></script>
+  </body>
+</html>
