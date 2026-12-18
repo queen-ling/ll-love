@@ -1,0 +1,246 @@
+/* 中国文学书目页的局部样式；基础样式复用 style.css。 */
+.hero-lead strong {
+  color: var(--gold-soft);
+  font-weight: 600;
+}
+
+.chinese-hero {
+  min-height: 400px;
+}
+
+.chinese-filter .filter-grid {
+  grid-template-columns: minmax(250px, 2.1fr) repeat(3, minmax(130px, 1fr));
+}
+
+.quick-authors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.quick-authors > span {
+  color: #96998d;
+  font-size: 10px;
+  margin-right: 2px;
+}
+
+.quick-authors button {
+  padding: 4px 11px;
+  color: var(--pine-2);
+  background: rgba(29, 90, 72, 0.06);
+  border: 1px solid rgba(29, 90, 72, 0.13);
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.quick-authors button:hover,
+.quick-authors button.active {
+  color: #fbf8f0;
+  background: var(--pine-2);
+  border-color: var(--pine-2);
+}
+
+.chinese-grid {
+  gap: 22px 16px;
+}
+
+.book-cover {
+  --cover-a: #153f34;
+  --cover-b: #2b6a54;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  padding: 17px 15px 15px;
+  overflow: hidden;
+  color: #f8f2e5;
+  background:
+    radial-gradient(circle at 80% 12%, rgba(231, 207, 169, 0.22), transparent 34%),
+    linear-gradient(150deg, var(--cover-a), var(--cover-b));
+  border-left: 5px solid rgba(8, 24, 19, 0.45);
+  border-radius: 6px 9px 9px 6px;
+  box-shadow: 0 14px 28px rgba(23, 37, 31, 0.18);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.book-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 10px);
+  pointer-events: none;
+}
+
+.work-card:hover .book-cover {
+  transform: translateY(-2px) rotate(-0.5deg);
+  box-shadow: 0 18px 34px rgba(23, 37, 31, 0.23);
+}
+
+.book-cover::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 10px;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.2));
+  pointer-events: none;
+}
+
+.book-kicker {
+  position: relative;
+  z-index: 1;
+  color: var(--gold-soft);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.book-title {
+  position: relative;
+  z-index: 1;
+  display: -webkit-box;
+  overflow: hidden;
+  color: #fff9ee;
+  font-family: var(--serif);
+  font-size: clamp(18px, 1.5vw, 23px);
+  font-weight: 700;
+  line-height: 1.35;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow-wrap: anywhere;
+}
+
+.book-author {
+  position: relative;
+  z-index: 1;
+  color: rgba(255, 247, 231, 0.72);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.book-author::before {
+  content: "— ";
+  color: var(--gold-soft);
+}
+
+.book-category {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  padding: 3px 7px;
+  color: #f7f1e4;
+  background: rgba(8, 24, 19, 0.24);
+  border: 1px solid rgba(255, 248, 235, 0.18);
+  border-radius: 4px;
+  font-size: 9px;
+  backdrop-filter: blur(5px);
+}
+
+.chinese-card .card-body {
+  padding-top: 10px;
+}
+
+.chinese-card .card-body h3 {
+  min-height: 41px;
+}
+
+.chinese-card .card-meta {
+  color: #989b8f;
+}
+
+.generated-card-intro {
+  min-height: 32px;
+}
+
+.modal-cover.book-cover {
+  width: 100%;
+  height: auto;
+  padding: 25px 21px 20px;
+  border-left: 6px solid rgba(8, 24, 19, 0.45);
+  border-radius: 7px 12px 12px 7px;
+}
+
+.modal-cover.book-cover .book-title {
+  font-size: clamp(25px, 3vw, 38px);
+  -webkit-line-clamp: 5;
+}
+
+.modal-cover.book-cover .book-author {
+  font-size: 14px;
+}
+
+.modal-cover.book-cover .book-kicker {
+  font-size: 10px;
+}
+
+@media (max-width: 900px) {
+  .chinese-filter .filter-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .topbar-nav {
+    margin-left: auto;
+  }
+
+  .topbar-nav a {
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+
+  .topbar-right {
+    display: none;
+  }
+
+  .chinese-filter .filter-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .chinese-filter .search-field {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .chinese-filter .filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chinese-filter .search-field {
+    grid-column: auto;
+  }
+
+  .quick-authors {
+    gap: 5px;
+  }
+
+  .book-cover {
+    padding: 12px 10px 11px;
+    border-left-width: 4px;
+  }
+
+  .book-title {
+    font-size: 16px;
+    -webkit-line-clamp: 3;
+  }
+
+  .book-author {
+    font-size: 10px;
+  }
+
+  .book-category {
+    top: 8px;
+    right: 8px;
+    font-size: 8px;
+  }
+}
