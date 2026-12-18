@@ -14,6 +14,7 @@ const SHELL = [
   './app.js',
   './chinese.js',
   './manifest.webmanifest',
+  './manifest-chinese.webmanifest',
   './favicon.svg',
   './icon-192.png',
   './icon-512.png',
