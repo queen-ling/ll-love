@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="文澜：基于 selected.json 与本地封面的世界文学作品数据可视化"
+    />
+    <meta name="theme-color" content="#102f27" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="文澜" />
+    <title>文澜 · 文学作品数据可视化</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="返回可视化首页">
+        <span class="brand-mark">文</span>
+        <span class="brand-text">
+          <strong>文澜</strong>
+          <small>LITERARY DATA ATLAS</small>
+        </span>
+      </a>
+      <div class="topbar-right">
+        <span class="status-pill"><span class="status-dot"></span><span id="topWorkCount">读取中</span></span>
+        <span class="topbar-credit">202512130320 · 梁嘉玲</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="pageTitle">
+        <div class="hero-copy">
+          <p class="eyebrow light">PROJECT GUTENBERG · LITERARY VISUALIZATION</p>
+          <h1 id="pageTitle">把文学作品，<br /><em>摊开成一张可检索的地图。</em></h1>
+          <p class="hero-lead">
+            直接读取现有 <code>selected.json</code> 与本地封面，用类型、收录年份、语言和主题词，
+            重新认识 320 部世界文学作品。不重新爬取，不修改原始数据。
+          </p>
+          <div class="hero-tags">
+            <span>纯 HTML / CSS / JavaScript</span>
+            <span>ECharts 本地加载</span>
+            <span>响应式卡片墙</span>
+          </div>
+        </div>
+        <div class="hero-stats" aria-label="数据概览">
+          <article class="stat-card">
+            <span class="stat-icon">册</span>
+            <div>
+              <p class="stat-label">作品总数</p>
+              <p class="stat-value" id="totalWorks">—</p>
+              <p class="stat-note">selected.json 记录</p>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon">人</span>
+            <div>
+              <p class="stat-label">作者数量</p>
+              <p class="stat-value" id="totalAuthors">—</p>
+              <p class="stat-note">按作者名去重</p>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon">类</span>
+            <div>
+              <p class="stat-label">作品类型</p>
+              <p class="stat-value" id="totalTypes">—</p>
+              <p class="stat-note">7 类文学 + 其他/思想</p>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon">帧</span>
+            <div>
+              <p class="stat-label">封面数量</p>
+              <p class="stat-value" id="totalCovers">—</p>
+              <p class="stat-note">data/raw/covers</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="filter-panel" aria-label="搜索与筛选">
+        <div class="filter-head">
+          <div>
+            <p class="eyebrow">SEARCH & FILTER</p>
+            <h2>搜索与筛选</h2>
+          </div>
+          <button class="btn-reset" id="resetFilters" type="button">重置全部</button>
+        </div>
+        <div class="filter-grid">
+          <label class="field search-field">
+            <span>书名 / 作者</span>
+            <span class="search-wrap">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="输入书名或作者，例如 Shakespeare"
+                autocomplete="off"
+              />
+            </span>
+          </label>
+          <label class="field">
+            <span>作品类型</span>
+            <select id="typeFilter">
+              <option value="">全部类型</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>收录年份</span>
+            <select id="yearFilter">
+              <option value="">全部年份</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>语言</span>
+            <select id="languageFilter">
+              <option value="">全部语言</option>
+            </select>
+          </label>
+        </div>
+        <p class="filter-hint">
+          年份使用 Gutenberg OPDS 的 <code>release_date</code> 收录日期；源数据没有独立的“首次出版年”字段。
+          语言来自 <code>languages</code> 字段。筛选会同时更新图表和卡片墙。
+        </p>
+      </section>
+
+      <div id="loading" class="loading-panel" role="status">
+        <span class="spinner" aria-hidden="true"></span>
+        <p>正在读取 selected.json 与封面信息…</p>
+      </div>
+
+      <div id="errorPanel" class="error-panel" hidden>
+        <div>
+          <h3>数据加载失败</h3>
+          <p id="errorMessage"></p>
+          <p class="error-tip">
+            不要直接双击 <code>index.html</code>（<code>file://</code> 下浏览器会拦截 JSON 请求）。
+            请在 <code>wenlan/</code> 目录启动静态服务器后访问：
+            <code>http://127.0.0.1:8080/frontend/visualization/</code>。
+          </p>
+        </div>
+        <button id="retryLoad" class="btn-primary" type="button">重新加载</button>
+      </div>
+
+      <section class="charts-section" aria-labelledby="chartsTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">DYNAMIC CHARTS</p>
+            <h2 id="chartsTitle">数据在说什么</h2>
+          </div>
+          <p>所有图表由当前筛选结果实时计算；点击“重置全部”可回到全量数据。</p>
+        </div>
+
+        <div class="charts-grid">
+          <article class="chart-card type-chart">
+            <header class="chart-head">
+              <div>
+                <span class="chart-no">01</span>
+                <h3>作品类型分布</h3>
+              </div>
+              <span class="chart-badge">条形图</span>
+            </header>
+            <div id="typeChart" class="chart" role="img" aria-label="作品类型分布条形图"></div>
+          </article>
+
+          <article class="chart-card language-chart">
+            <header class="chart-head">
+              <div>
+                <span class="chart-no">02</span>
+                <h3>语言分布</h3>
+              </div>
+              <span class="chart-badge">饼图</span>
+            </header>
+            <div id="languageChart" class="chart" role="img" aria-label="作品语言分布饼图"></div>
+          </article>
+
+          <article class="chart-card year-chart">
+            <header class="chart-head">
+              <div>
+                <span class="chart-no">03</span>
+                <h3>收录年份趋势</h3>
+              </div>
+              <span class="chart-badge">折线图</span>
+            </header>
+            <div id="yearChart" class="chart" role="img" aria-label="Gutenberg 收录年份趋势折线图"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="catalog" aria-labelledby="catalogTitle">
+        <div class="section-heading catalog-heading">
+          <div>
+            <p class="eyebrow">WORKS</p>
+            <h2 id="catalogTitle">作品卡片墙</h2>
+          </div>
+          <p id="resultSummary" aria-live="polite">共 0 部作品</p>
+        </div>
+        <div id="cardsGrid" class="cards-grid"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <span class="empty-mark">∅</span>
+          <h3>没有找到符合条件的作品</h3>
+          <p>试试更短的关键词，或点击“重置全部”恢复完整目录。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>文澜 WenLan</strong>
+        <span>文学作品数据可视化</span>
+      </div>
+      <p>
+        数据：<code>data/raw/selected.json</code> · 封面：<code>data/raw/covers/</code> ·
+        简介由官方主题词与书架整理，不使用自动生成摘要。
+      </p>
+    </footer>
+
+    <div id="detailModal" class="modal" hidden>
+      <div class="modal-backdrop" data-close="true"></div>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="modalClose" type="button" aria-label="关闭详情">×</button>
+        <div class="modal-scroll">
+          <div class="modal-grid">
+            <div class="modal-cover-wrap">
+              <div class="modal-cover">
+                <img id="modalCover" alt="" />
+                <div class="cover-placeholder" id="modalCoverPlaceholder" hidden>
+                  <span>文澜</span>
+                  <small>封面暂缺</small>
+                </div>
+              </div>
+              <span class="modal-type" id="modalType">—</span>
+            </div>
+            <div class="modal-content">
+              <p class="modal-id" id="modalId">WORK —</p>
+              <h2 id="modalTitle">—</h2>
+              <p class="modal-author" id="modalAuthor">—</p>
+              <p class="modal-life" id="modalLife"></p>
+
+              <dl class="modal-facts">
+                <div><dt>收录年份</dt><dd id="modalYear">—</dd></div>
+                <div><dt>语言</dt><dd id="modalLanguage">—</dd></div>
+                <div><dt>Gutenberg 下载量</dt><dd id="modalDownloads">—</dd></div>
+              </dl>
+
+              <section class="modal-section">
+                <h3>简介</h3>
+                <p id="modalIntro" class="modal-intro">—</p>
+              </section>
+
+              <section class="modal-section">
+                <h3>类型与主题</h3>
+                <div id="modalSubjects" class="chip-list"></div>
+              </section>
+
+              <section class="modal-section">
+                <h3>书架分类</h3>
+                <div id="modalShelves" class="chip-list"></div>
+              </section>
+
+              <section class="modal-section" id="modalLccSection" hidden>
+                <h3>美国国会图书馆分类（LCC）</h3>
+                <div id="modalLcc" class="chip-list"></div>
+              </section>
+
+              <section class="modal-section">
+                <h3>来源与权利</h3>
+                <p id="modalRights" class="modal-rights">—</p>
+                <a id="modalSource" class="modal-source" href="#" target="_blank" rel="noopener noreferrer">
+                  在 Project Gutenberg 查看原页 ↗
+                </a>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./vendor/echarts.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
