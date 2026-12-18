@@ -2,19 +2,24 @@
  * 仅缓存同源静态资源、selected.json 与访问过的封面；
  * 修改数据或页面后请同步提升 CACHE_NAME。
  */
-const CACHE_NAME = 'wenlan-visualization-v1';
+const CACHE_NAME = 'wenlan-visualization-v2';
 const DATA_URL = new URL('../../data/raw/selected.json', self.location.href).href;
+const CHINESE_DATA_URL = new URL('../../data/raw/chinese_works.json', self.location.href).href;
 const SHELL = [
   './',
   './index.html',
+  './chinese.html',
   './style.css',
+  './chinese.css',
   './app.js',
+  './chinese.js',
   './manifest.webmanifest',
   './favicon.svg',
   './icon-192.png',
   './icon-512.png',
   './vendor/echarts.min.js',
   DATA_URL,
+  CHINESE_DATA_URL,
 ];
 
 self.addEventListener('install', (event) => {
