@@ -13,6 +13,7 @@
 | PWA 清单 | `frontend/visualization/manifest.webmanifest` | 可安装到主屏幕、独立窗口打开 |
 | Service Worker | `frontend/visualization/sw.js` | 缓存页面壳与 selected.json，支持离线打开 |
 | 图标 | `frontend/visualization/icon-192.png`、`icon-512.png` | 主屏幕图标 |
+| 公网二维码 | `frontend/visualization/qr_visualization.png` | 扫码打开 GitHub Pages 页面 |
 | 数据 | `data/raw/selected.json` | 320 条现有作品记录 |
 | 封面 | `data/raw/covers/` | 320 张 JPEG 封面 |
 
@@ -71,6 +72,17 @@ python -m http.server 8080 --bind 0.0.0.0
 - 安装后从主屏幕图标进入，会以独立窗口显示，不显示浏览器地址栏
 
 > PWA 是“可安装的手机网页”，不是微信小程序。微信小程序二维码必须使用小程序 AppID 在微信公众平台发布后由微信后台生成；普通 HTTPS 地址二维码则可以直接在手机浏览器打开本页面。
+
+## 公网访问与二维码
+
+已部署到 GitHub Pages：
+
+- 页面地址：<https://queen-ling.github.io/ll-love/frontend/visualization/>
+- 根地址（自动跳转）：<https://queen-ling.github.io/ll-love/>
+- 二维码图片：`qr_visualization.png`
+- 部署仓库：<https://github.com/queen-ling/ll-love>
+
+手机扫描 `qr_visualization.png` 会直接打开公网页面；页面支持 PWA，可继续“添加到主屏幕”。如果个别网络无法访问 `github.io`，请改用同 Wi-Fi 下的局域网地址，或把整个 `wenlan/` 目录部署到可访问的 HTTPS 服务器后重新生成二维码。
 
 ## 数据字段与图表口径
 
